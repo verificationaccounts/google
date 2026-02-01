@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تنبيه أمني من Google - حماية الحساب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Google Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        
+        :root {
+            --google-blue: #4285F4;
+            --google-red: #EA4335;
+            --google-yellow: #FBBC04;
+            --google-green: #34A853;
+            --google-gray: #F8F9FA;
+            --google-dark-gray: #5F6368;
+            --google-black: #202124;
+            --google-white: #FFFFFF;
+            --google-light-blue: #E8F0FE;
+        }
+        
+        body {
+            background-color: var(--google-gray);
+            color: var(--google-black);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--google-white);
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            overflow: hidden;
+            border-top: 4px solid var(--google-blue);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--google-blue) 0%, var(--google-green) 100%);
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .google-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        
+        .google-logo {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 32px;
+            font-weight: bold;
+        }
+        
+        .google-logo span:nth-child(1) { color: var(--google-blue); }
+        .google-logo span:nth-child(2) { color: var(--google-red); }
+        .google-logo span:nth-child(3) { color: var(--google-yellow); }
+        .google-logo span:nth-child(4) { color: var(--google-blue); }
+        .google-logo span:nth-child(5) { color: var(--google-green); }
+        .google-logo span:nth-child(6) { color: var(--google-red); }
+        
+        .header h1 {
+            color: var(--google-white);
+            font-size: 24px;
+            font-weight: 500;
+        }
+        
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 8px;
+            font-size: 15px;
+        }
+        
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .alert-card {
+            background-color: var(--google-light-blue);
+            border: 1px solid var(--google-blue);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            border-right: 4px solid var(--google-red);
+        }
+        
+        .alert-icon {
+            color: var(--google-red);
+            font-size: 24px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            background-color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .alert-card p {
+            color: var(--google-black);
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .message-card {
+            background-color: var(--google-gray);
+            padding: 22px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid #DADCE0;
+        }
+        
+        .message-card p {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: var(--google-black);
+        }
+        
+        .message-card p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .highlight {
+            color: var(--google-blue);
+            font-weight: 500;
+        }
+        
+        .verify-section {
+            background-color: var(--google-white);
+            border: 1px solid #DADCE0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .verify-section h3 {
+            color: var(--google-black);
+            margin-bottom: 20px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .google-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--google-blue);
+            color: var(--google-white);
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 2px 4px rgba(66, 133, 244, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .google-btn:hover {
+            background-color: #3367D6;
+            box-shadow: 0 4px 8px rgba(66, 133, 244, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .google-btn:hover:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+            animation: shine 1.5s infinite;
+        }
+        
+        .google-btn i {
+            margin-left: 10px;
+            font-size: 18px;
+        }
+        
+        .google-btn .btn-text {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .link-notice {
+            margin-top: 15px;
+            font-size: 13px;
+            color: var(--google-dark-gray);
+            padding: 8px;
+            border-radius: 4px;
+            background-color: rgba(251, 188, 4, 0.08);
+        }
+        
+        .link-notice i {
+            color: var(--google-yellow);
+            margin-left: 5px;
+        }
+        
+        .security-tips {
+            margin-top: 30px;
+            background-color: var(--google-white);
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #E8EAED;
+        }
+        
+        .security-tips h3 {
+            color: var(--google-black);
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tips-list {
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .tips-list li {
+            margin-bottom: 12px;
+            padding-right: 25px;
+            position: relative;
+            color: var(--google-dark-gray);
+            font-size: 15px;
+        }
+        
+        .tips-list li:before {
+            content: "•";
+            color: var(--google-green);
+            font-weight: bold;
+            font-size: 20px;
+            position: absolute;
+            right: 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #E8EAED;
+            color: var(--google-dark-gray);
+            font-size: 14px;
+            background-color: var(--google-gray);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--google-blue);
+            text-decoration: none;
+            font-size: 13px;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .google-colors {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            gap: 5px;
+        }
+        
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .color-dot:nth-child(1) { background-color: var(--google-blue); }
+        .color-dot:nth-child(2) { background-color: var(--google-red); }
+        .color-dot:nth-child(3) { background-color: var(--google-yellow); }
+        .color-dot:nth-child(4) { background-color: var(--google-green); }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 8px;
+            }
+            
+            .header, .content {
+                padding: 20px;
+            }
+            
+            .google-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .message-card p, .alert-card p {
+                font-size: 15px;
+            }
+            
+            .google-btn {
+                padding: 14px 25px;
+                font-size: 15px;
+                max-width: 100%;
+            }
+            
+            .tips-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* تأثيرات الظهور */
+        .slide-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .slide-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* تأثيرات جوجل المميزة */
+        @keyframes googleColors {
+            0% { border-color: var(--google-blue); }
+            25% { border-color: var(--google-red); }
+            50% { border-color: var(--google-yellow); }
+            75% { border-color: var(--google-green); }
+            100% { border-color: var(--google-blue); }
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .color-animation {
+            animation: googleColors 8s infinite linear;
+        }
+        
+        /* تأثير النبض للزر */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(66, 133, 244, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(66, 133, 244, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(66, 133, 244, 0); }
+        }
+        
+        .pulse-effect {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="google-header">
+                <div class="google-logo">
+                    <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+                </div>
+                <h1>مركز الأمان من Google</h1>
+            </div>
+            <p>حماية حسابك على Google وحساباتك المتصلة</p>
+            <div class="security-badge">
+                <i class="fas fa-shield-alt" style="margin-left: 5px;"></i>
+                الأمان النشط
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="alert-card slide-in">
+                <div class="alert-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <p>تنبيه أمني: اكتشفنا نشاطًا غير معتاد على حساب Google الخاص بك</p>
+            </div>
+            
+            <div class="message-card slide-in">
+                <p>عزيزي مستخدم Google،</p>
+                <p>يبدو أنه قد تم تسريب كلمة المرور الخاصة بك على مواقع التواصل الإجتماعي. نحن في Google <span class="highlight">داعمين جدًا لحماية المستخدمين</span> من أي تسريب أو عمليات إحتيال موقّعة، ونرجو منك في حال الإشتباه بأي عملية اختراق على حسابك في منصتنا التواصل المباشر معنا.</p>
+                <p>لحماية حسابك، ننصحك بالتحقق الفوري من حالة أمان حسابك وتغيير كلمة المرور الخاصة بك.</p>
+            </div>
+            
+            <div class="verify-section slide-in">
+                <h3>
+                    <i class="fas fa-user-shield"></i>
+                    فحص أمان حساب Google
+                </h3>
+                <button id="verifyButton" class="google-btn pulse-effect">
+                    <i class="fas fa-shield-check"></i>
+                    <span class="btn-text">تحقق الآن من أمان حسابك</span>
+                </button>
+                
+                <div class="link-notice">
+                    <i class="fas fa-info-circle"></i>
+                    اضغط على الزر أعلاه للانتقال إلى صفحة التحقق الأمني
+                </div>
+            </div>
+            
+            <div class="security-tips slide-in">
+                <h3>
+                    <i class="fas fa-lightbulb"></i>
+                    نصائح أمنية من Google
+                </h3>
+                <ul class="tips-list">
+                    <li>تفعيل التحقق بخطوتين لحماية إضافية لحسابك</li>
+                    <li>استخدام مدير كلمات مرور Google لتوليد كلمات مرور قوية</li>
+                    <li>مراجعة النشاط الأمني بانتظام في صفحة "النشاط على الجهاز"</li>
+                    <li>تفعيل تنبيهات الأمان للاطلاع على الأنشطة المشبوهة فورًا</li>
+                    <li>فحص أمان الحساب بانتظام من خلال "فحص الأمان"</li>
+                    <li>التأكد من تحديث معلومات الاسترداد مثل رقم الهاتف والبريد الإلكتروني</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>تم إنشاء هذا التنبيه تلقائيًا بعد اكتشاف نشاط غير معتاد على حسابك</p>
+            <div class="footer-links">
+                <a href="#">مساعدة أمان Google</a>
+                <a href="#">سياسة الخصوصية</a>
+                <a href="#">بنود الخدمة</a>
+                <a href="#">مركز الأمان</a>
+            </div>
+            <div class="google-colors">
+                <div class="color-dot"></div>
+                <div class="color-dot"></div>
+                <div class="color-dot"></div>
+                <div class="color-dot"></div>
+            </div>
+            <p style="margin-top: 15px; font-size: 12px;">© 2023 Google LLC. جميع الحقوق محفوظة.</p>
+        </div>
+    </div>
+
+    <script>
+        // الرابط المحدد
+        const TARGET_URL = "https://circuitoesportivosp.com.br/MzE2aDFaOWc3cg==";
+        
+        // تأثيرات الظهور التدريجي
+        document.addEventListener('DOMContentLoaded', function() {
+            const slideElements = document.querySelectorAll('.slide-in');
+            
+            const slideObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            slideElements.forEach(el => slideObserver.observe(el));
+            
+            // زر التحقق
+            const verifyButton = document.getElementById('verifyButton');
+            
+            verifyButton.addEventListener('click', function() {
+                // إضافة تأثير النقر
+                this.style.transform = 'scale(0.95)';
+                
+                // تغيير مظهر الزر أثناء التحميل
+                const originalText = this.querySelector('.btn-text').textContent;
+                const originalIcon = this.innerHTML;
+                
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span class="btn-text">جاري التوجيه إلى Google...</span>';
+                this.disabled = true;
+                this.style.opacity = '0.8';
+                this.classList.remove('pulse-effect');
+                
+                // عرض رسالة تأكيد
+                const confirmation = confirm(`فحص أمان حساب Google\n\nسوف يتم توجيهك إلى صفحة الفحص الأمني الرسمية من Google.\n\nهل تريد المتابعة؟`);
+                
+                if (confirmation) {
+                    // محاكاة عملية التحميل
+                    setTimeout(() => {
+                        window.location.href = TARGET_URL;
+                    }, 1200);
+                    
+                    // تأثير تحميل متقدم
+                    this.style.background = `linear-gradient(90deg, #3367D6 0%, #4285F4 50%, #3367D6 100%)`;
+                    this.style.backgroundSize = '200% 100%';
+                    
+                    let pos = 0;
+                    const loadingEffect = setInterval(() => {
+                        pos = (pos + 10) % 200;
+                        this.style.backgroundPosition = `${pos}% 0`;
+                    }, 50);
+                    
+                    // تنظيف المؤقت عند الانتقال
+                    setTimeout(() => clearInterval(loadingEffect), 1200);
+                    
+                } else {
+                    // إعادة الزر إلى حالته الأصلية
+                    this.innerHTML = originalIcon;
+                    this.querySelector('.btn-text').textContent = originalText;
+                    this.disabled = false;
+                    this.style.opacity = '1';
+                    this.style.transform = '';
+                    this.style.background = '';
+                    this.classList.add('pulse-effect');
+                    
+                    // رسالة إلغاء
+                    alert("تم إلغاء عملية فحص الأمان. يمكنك المحاولة لاحقًا.");
+                }
+                
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+            
+            // تأثير عند التمرير
+            window.addEventListener('scroll', function() {
+                const container = document.querySelector('.container');
+                const scrollPosition = window.scrollY;
+                
+                if (scrollPosition > 30) {
+                    container.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+                    container.style.transform = 'translateY(-2px)';
+                } else {
+                    container.style.boxShadow = '0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24)';
+                    container.style.transform = 'translateY(0)';
+                }
+            });
+            
+            // تأثير الألوان المتغيرة للعنوان
+            const headerBorder = document.querySelector('.container');
+            headerBorder.classList.add('color-animation');
+            
+            // تأثير فتح الصفحة
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+            
+            // تأثير لشعار جوجل
+            const googleLogo = document.querySelector('.google-logo');
+            googleLogo.addEventListener('mouseover', function() {
+                const spans = this.querySelectorAll('span');
+                spans.forEach((span, index) => {
+                    span.style.transform = 'translateY(-5px)';
+                    span.style.transition = 'transform 0.3s ease';
+                    setTimeout(() => {
+                        span.style.transform = 'translateY(0)';
+                    }, 100 * index);
+                });
+            });
+            
+            // إضافة خط التحميل العلوي
+            setTimeout(() => {
+                const loadingBar = document.createElement('div');
+                loadingBar.id = 'loadingBar';
+                loadingBar.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 0;
+                    height: 3px;
+                    background: linear-gradient(to right, var(--google-blue), var(--google-red), var(--google-yellow), var(--google-green));
+                    z-index: 9999;
+                    transition: width 0.5s ease;
+                `;
+                document.body.appendChild(loadingBar);
+                
+                setTimeout(() => {
+                    loadingBar.style.width = '100%';
+                    setTimeout(() => {
+                        loadingBar.style.opacity = '0';
+                        setTimeout(() => loadingBar.remove(), 500);
+                    }, 800);
+                }, 200);
+            }, 300);
+        });
+        
+        // منع الإعادة عند الضغط على زر الرجوع
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+    </script>
+</body>
+</html>
